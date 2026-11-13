@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sell Your Bulk - Lucky Bros TCG</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="layout.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>html { scroll-behavior: smooth; }</style>
+</head>
+<body class="bg-lucky-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <div id="site-nav"></div>
+
+  <main class="py-12 flex-grow">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="text-center mb-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-lucky-100 text-lucky-700 mb-3">
+          <i class="fa-solid fa-boxes-stacked"></i> Bulk Buyback Program
+        </span>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">Sell Your Pokémon, Magic &amp; Lorcana Bulk</h1>
+        <p class="text-lg font-semibold text-lucky-700 mb-2">Your cards. Cash or trade-in store credit.</p>
+        <p class="text-gray-600 max-w-2xl mx-auto text-sm leading-relaxed">
+          See exactly what your cards are worth first. When you're ready, we'll confirm eligibility, walk through packing, and calculate your payout before you drop off or ship.
+        </p>
+      </div>
+
+      <!-- Step 1: Current Rates Table -->
+      <div class="bg-white rounded-3xl shadow-sm border border-lucky-100 overflow-hidden mb-8">
+        <div class="p-6 md:p-8 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-lucky-600 block mb-1">Step 1 · Current Rates</span>
+            <h2 class="text-xl font-extrabold text-gray-900">Know the value before you start.</h2>
+            <p class="text-xs text-gray-500 mt-1">
+              These rates are shown up front so you can decide whether the program is right for you. Final category, condition, count, and value are verified at the counter or upon arrival.
+            </p>
+          </div>
+          <a href="#bulk-wizard" class="inline-flex items-center justify-center gap-2 bg-lucky-600 hover:bg-lucky-700 text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition-colors whitespace-nowrap">
+            Start Bulk Submission <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-500">
+                <th class="py-3.5 px-6">Pokémon + Magic + Lorcana Bulk Category</th>
+                <th class="py-3.5 px-6">Cash Rate</th>
+                <th class="py-3.5 px-6 text-lucky-700 bg-lucky-50/60">Trade-In Store Credit (+Bonus)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm">
+              <tr class="hover:bg-gray-50/80 transition-colors">
+                <td class="py-3.5 px-6 font-semibold text-gray-900">Pokémon Commons &amp; Uncommons</td>
+                <td class="py-3.5 px-6 text-gray-700 font-medium">$20.00 / 1,000</td>
+                <td class="py-3.5 px-6 font-bold text-lucky-700 bg-lucky-50/40">$25.00 / 1,000</td>
+              </tr>
+              <tr class="hover:bg-gray-50/80 transition-colors">
+                <td class="py-3.5 px-6 font-semibold text-gray-900">Pokémon Holos &amp; Reverse Holos</td>
+                <td class="py-3.5 px-6 text-gray-700 font-medium">$50.00 / 1,000</td>
+                <td class="py-3.5 px-6 font-bold text-lucky-700 bg-lucky-50/40">$60.00 / 1,000</td>
+              </tr>
+              <tr class="hover:bg-gray-50/80 transition-colors">
+                <td class="py-3.5 px-6 font-semibold text-gray-900">Pokémon EX &amp; V Cards</td>
+                <td class="py-3.5 px-6 text-gray-700 font-medium">$0.70 / card</td>
+                <td class="py-3.5 px-6 font-bold text-lucky-700 bg-lucky-50/40">$0.75 / card</td>
+              </tr>
+              <tr class="hover:bg-gray-50/80 transition-colors">
+                <td class="py-3.5 px-6 font-semibold text-gray-900">Pokémon Full Art Cards</td>
+                <td class="py-3.5 px-6 text-gray-700 font-medium">$0.75 / card</td>
+                <td class="py-3.5 px-6 font-bold text-lucky-700 bg-lucky-50/40">$0.90 / card</td>
+              </tr>
+              <tr class="hover:bg-gray-50/80 transition-colors">
+                <td class="py-3.5 px-6 font-semibold text-gray-900">Pokémon Basic Energy</td>
+                <td class="py-3.5 px-6 text-gray-700 font-medium">$10.00 / 1,000</td>
+                <td class="py-3.5 px-6 font-bold text-lucky-700 bg-lucky-50/40">$12.00 / 1,000</td>
+              </tr>
+              <tr class="hover:bg-gray-50/80 transition-colors">
+                <td class="py-3.5 px-6 font-semibold text-gray-900">Magic: The Gathering Bulk</td>
+                <td class="py-3.5 px-6 text-gray-700 font-medium">$8.00 / 1,000</td>
+                <td class="py-3.5 px-6 font-bold text-lucky-700 bg-lucky-50/40">$10.00 / 1,000</td>
+              </tr>
+              <tr class="hover:bg-gray-50/80 transition-colors">
+                <td class="py-3.5 px-6 font-semibold text-gray-900">Disney Lorcana Bulk (Commons / Uncommons)</td>
+                <td class="py-3.5 px-6 text-gray-700 font-medium">$10.00 / 1,000</td>
+                <td class="py-3.5 px-6 font-bold text-lucky-700 bg-lucky-50/40">$12.00 / 1,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 text-xs text-gray-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span><i class="fa-solid fa-circle-info text-lucky-600 mr-1.5"></i>Choose <strong>cash</strong> or higher <strong>trade-in store credit</strong> (good toward boba, coffee, snacks, singles, or sealed packs!).</span>
+          <span class="font-semibold text-gray-500">Verification required before payout</span>
+        </div>
+      </div>
+
+      <!-- Interactive Guided Bulk Submission Wizard -->
+      <div id="bulk-wizard" class="bg-white rounded-3xl shadow-md border border-lucky-200 p-6 md:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-gray-100">
+          <div>
+            <span id="bulkStepBadge" class="text-xs font-bold uppercase tracking-widest text-lucky-600">Step 1 of 4 · Contact &amp; Payout</span>
+            <h3 id="bulkStepTitle" class="text-2xl font-extrabold text-gray-900 mt-0.5">Start Your Bulk Submission</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <div id="bulkDot1" class="w-8 h-2 rounded-full bg-lucky-600 transition-all"></div>
+            <div id="bulkDot2" class="w-8 h-2 rounded-full bg-gray-200 transition-all"></div>
+            <div id="bulkDot3" class="w-8 h-2 rounded-full bg-gray-200 transition-all"></div>
+            <div id="bulkDot4" class="w-8 h-2 rounded-full bg-gray-200 transition-all"></div>
+          </div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div id="bulkPanel1" class="space-y-5">
+          <p class="text-sm text-gray-600">
+            Enter your contact details and preferred payout option so we can log your submission and keep your quote connected.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Your Name *</label>
+              <input type="text" id="bulkName" placeholder="e.g., Ash Ketchum" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-lucky-500 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-1.5">Email Address *</label>
+              <input type="email" id="bulkEmail" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-lucky-500 text-sm">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-2">Preferred Payout</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="setBulkPayout('Store Credit')" id="btnPayoutCredit" class="p-3 rounded-xl border-2 border-lucky-600 bg-lucky-50 text-left transition-all">
+                  <div class="font-bold text-sm text-lucky-800"><i class="fa-solid fa-mug-hot mr-1"></i> Store Credit</div>
+                  <div class="text-[11px] text-lucky-700 mt-0.5">Highest rates (+Bonus)</div>
+                </button>
+                <button type="button" onclick="setBulkPayout('Cash')" id="btnPayoutCash" class="p-3 rounded-xl border-2 border-gray-200 bg-white text-left hover:border-gray-300 transition-all">
+                  <div class="font-bold text-sm text-gray-800"><i class="fa-solid fa-money-bill-wave mr-1"></i> Cash</div>
+                  <div class="text-[11px] text-gray-500 mt-0.5">Standard cash payout</div>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-gray-600 mb-2">Drop-Off or Mail-In</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="setBulkMethod('In-Store Drop-Off')" id="btnMethodStore" class="p-3 rounded-xl border-2 border-lucky-600 bg-lucky-50 text-left transition-all">
+                  <div class="font-bold text-sm text-lucky-800"><i class="fa-solid fa-shop mr-1"></i> In-Store</div>
+                  <div class="text-[11px] text-lucky-700 mt-0.5">Bring to Lucky Bros</div>
+                </button>
+                <button type="button" onclick="setBulkMethod('Ship-In Submission')" id="btnMethodShip" class="p-3 rounded-xl border-2 border-gray-200 bg-white text-left hover:border-gray-300 transition-all">
+                  <div class="font-bold text-sm text-gray-800"><i class="fa-solid fa-truck-fast mr-1"></i> Ship-In</div>
+                  <div class="text-[11px] text-gray-500 mt-0.5">Wait for approval first</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p id="bulkError1" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i> Please enter both your name and a valid email address to continue.
+          </p>
+
+          <div class="pt-2 flex justify-end">
+            <button type="button" onclick="goToBulkStep(2)" class="bg-lucky-600 hover:bg-lucky-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow transition-colors">
+              Continue to Eligibility <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="bulkPanel2" class="hidden space-y-5">
+          <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200">
+            <h4 class="text-lg font-bold text-gray-900 mb-1">Are all of the cards English?</h4>
+            <p class="text-sm text-gray-600">
+              Lucky Bros TCG is currently accepting English-language Pokémon, Magic: The Gathering, and Disney Lorcana bulk.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              <button type="button" onclick="selectBulkCheck('lang', true)" id="btnLangYes" class="p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-lucky-500 text-left transition-all">
+                <div class="font-bold text-sm text-gray-900"><i class="fa-solid fa-circle-check text-lucky-600 mr-1.5"></i> Yes, all cards are English</div>
+                <div class="text-xs text-gray-500 mt-0.5">Continue to condition check</div>
+              </button>
+              <button type="button" onclick="selectBulkCheck('lang', false)" id="btnLangNo" class="p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-red-400 text-left transition-all">
+                <div class="font-bold text-sm text-gray-900"><i class="fa-solid fa-circle-xmark text-red-500 mr-1.5"></i> No, includes non-English</div>
+                <div class="text-xs text-gray-500 mt-0.5">Does not currently qualify</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="bulkWarnLang" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-2xl p-4 text-sm">
+            <strong>This bulk does not currently qualify.</strong> Please sort out any Japanese or other non-English cards before submitting.
+          </div>
+
+          <div class="flex justify-between pt-2">
+            <button type="button" onclick="goToBulkStep(1)" class="px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm">
+              <i class="fa-solid fa-arrow-left mr-1.5"></i> Back
+            </button>
+            <button type="button" id="btnNext2" onclick="goToBulkStep(3)" disabled class="bg-lucky-600 disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-lucky-700 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition-colors">
+              Continue <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="bulkPanel3" class="hidden space-y-5">
+          <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200">
+            <h4 class="text-lg font-bold text-gray-900 mb-1">Is at least 95% Near Mint?</h4>
+            <p class="text-sm text-gray-600">
+              Bulk with bends, creases, water damage, heavy edge wear, or LP-or-worse issues is not accepted.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              <button type="button" onclick="selectBulkCheck('cond', true)" id="btnCondYes" class="p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-lucky-500 text-left transition-all">
+                <div class="font-bold text-sm text-gray-900"><i class="fa-solid fa-circle-check text-lucky-600 mr-1.5"></i> Yes, 95%+ Near Mint</div>
+                <div class="text-xs text-gray-500 mt-0.5">Continue to prep &amp; quantities</div>
+              </button>
+              <button type="button" onclick="selectBulkCheck('cond', false)" id="btnCondNo" class="p-4 rounded-xl border-2 border-gray-200 bg-white hover:border-red-400 text-left transition-all">
+                <div class="font-bold text-sm text-gray-900"><i class="fa-solid fa-circle-xmark text-red-500 mr-1.5"></i> No, includes played/damaged</div>
+                <div class="text-xs text-gray-500 mt-0.5">Does not currently qualify</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="bulkWarnCond" class="hidden bg-red-50 border border-red-200 text-red-800 rounded-2xl p-4 text-sm">
+            <strong>This bulk does not currently qualify.</strong> Please remove creased, water-damaged, or heavily played cards before submitting.
+          </div>
+
+          <div class="flex justify-between pt-2">
+            <button type="button" onclick="goToBulkStep(2)" class="px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-sm">
+              <i class="fa-solid fa-arrow-left mr-1.5"></i> Back
+            </button>
+            <button type="button" id="btnNext3" onclick="goToBulkStep(4)" disabled class="bg-lucky-600 disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-lucky-700 text-white font-bold text-sm px-6 py-2.5 rounded-xl transition-colors">
+              Continue <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div id="bulkPanel4" class="hidden space-y-6">
+          <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200">
+            <h4 class="text-lg font-bold text-gray-900 mb-1">Have you removed excluded cards?</h4>
+            <p class="text-sm text-gray-600">
+              For Pokémon submissions, remove code cards, plastic dividers, and dice/coins. Basic Energy, Magic, and Lorcana bulk are accepted at their posted rates.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              <button type="button" onclick="selectBulkCheck('prep', true)" id="btnPrepYes" class="p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-lucky-500 text-left transition-all">
+                <div class="font-bold text-sm text-gray-900"><i class="fa-solid fa-circle-check text-lucky-600 mr-1.5"></i> Yes, excluded items removed</div>
+              </button>
+              <button type="button" onclick="selectBulkCheck('prep', false)" id="btnPrepNo" class="p-3.5 rounded-xl border-2 border-gray-200 bg-white hover:border-amber-400 text-left transition-all">
+                <div class="font-bold text-sm text-gray-900"><i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1.5"></i> Not yet</div>
+              </button>
+            </div>
+            <p id="bulkWarnPrep" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 mt-3">
+              Please remove all TCG Live code cards and non-card inserts before submitting or bringing your box in.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="text-base font-extrabold text-gray-900">Enter Estimated Card Counts</h4>
+              <span class="text-xs text-gray-500">Leave blank or 0 for categories you aren't submitting</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div class="p-3.5 rounded-xl border border-gray-200 bg-white">
+                <label class="block text-xs font-bold text-gray-800">Pokémon Commons &amp; Uncommons</label>
+                <span class="text-[11px] text-gray-500 block mb-2">$20/1k Cash · $25/1k Credit</span>
+                <input type="number" min="0" step="50" id="qtyPokeCU" oninput="calculateBulkEstimate()" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-2 focus:ring-lucky-500">
+              </div>
+              <div class="p-3.5 rounded-xl border border-gray-200 bg-white">
+                <label class="block text-xs font-bold text-gray-800">Pokémon Holos &amp; Reverse Holos</label>
+                <span class="text-[11px] text-gray-500 block mb-2">$50/1k Cash · $60/1k Credit</span>
+                <input type="number" min="0" step="10" id="qtyPokeHolo" oninput="calculateBulkEstimate()" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-2 focus:ring-lucky-500">
+              </div>
+              <div class="p-3.5 rounded-xl border border-gray-200 bg-white">
+                <label class="block text-xs font-bold text-gray-800">Pokémon EX &amp; V Cards</label>
+                <span class="text-[11px] text-gray-500 block mb-2">$0.70/ea Cash · $0.75/ea Credit</span>
+                <input type="number" min="0" step="1" id="qtyPokeEX" oninput="calculateBulkEstimate()" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-2 focus:ring-lucky-500">
+              </div>
+              <div class="p-3.5 rounded-xl border border-gray-200 bg-white">
+                <label class="block text-xs font-bold text-gray-800">Pokémon Full Art Cards</label>
+                <span class="text-[11px] text-gray-500 block mb-2">$0.75/ea Cash · $0.90/ea Credit</span>
+                <input type="number" min="0" step="1" id="qtyPokeFA" oninput="calculateBulkEstimate()" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-2 focus:ring-lucky-500">
+              </div>
+              <div class="p-3.5 rounded-xl border border-gray-200 bg-white">
+                <label class="block text-xs font-bold text-gray-800">Pokémon Basic Energy</label>
+                <span class="text-[11px] text-gray-500 block mb-2">$10/1k Cash · $12/1k Credit</span>
+                <input type="number" min="0" step="100" id="qtyPokeEnergy" oninput="calculateBulkEstimate()" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-2 focus:ring-lucky-500">
+              </div>
+              <div class="p-3.5 rounded-xl border border-gray-200 bg-white">
+                <label class="block text-xs font-bold text-gray-800">Magic: The Gathering Bulk</label>
+                <span class="text-[11px] text-gray-500 block mb-2">$8/1k Cash · $10/1k Credit</span>
+                <input type="number" min="0" step="100" id="qtyMTG" oninput="calculateBulkEstimate()" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-2 focus:ring-lucky-500">
+              </div>
+              <div class="p-3.5 rounded-xl border border-gray-200 bg-white sm:col-span-2 lg:col-span-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <label class="block text-xs font-bold text-gray-800">Disney Lorcana Bulk (Commons / Uncommons)</label>
+                    <span class="text-[11px] text-gray-500">$10/1k Cash · $12/1k Credit</span>
+                  </div>
+                  <input type="number" min="0" step="100" id="qtyLorcana" oninput="calculateBulkEstimate()" placeholder="0" class="w-full sm:w-48 px-3 py-2 rounded-lg border border-gray-300 text-sm focus:ring-2 focus:ring-lucky-500">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-lucky-800 text-white rounded-2xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-lucky-100 font-bold">Estimated Submission Total (<span id="estTotalCards">0</span> cards)</span>
+              <div class="flex flex-wrap items-baseline gap-6 mt-1">
+                <div>
+                  <span class="text-xs text-lucky-100 block">Cash Estimate</span>
+                  <span id="estCashTotal" class="text-2xl font-extrabold">$0.00</span>
+                </div>
+                <div>
+                  <span class="text-xs text-lucky-100 block">Store Credit Estimate</span>
+                  <span id="estCreditTotal" class="text-2xl font-extrabold text-emerald-300">$0.00</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+              <button type="button" onclick="goToBulkStep(3)" class="px-4 py-2.5 rounded-xl bg-lucky-700 hover:bg-lucky-600 text-white font-semibold text-sm">
+                Back
+              </button>
+              <button type="button" id="btnSubmitBulk" onclick="submitBulkForm()" disabled class="bg-white text-lucky-800 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed hover:bg-gray-100 font-extrabold text-sm px-6 py-3 rounded-xl shadow-lg transition-colors">
+                Complete Submission <i class="fa-solid fa-check ml-1.5"></i>
+              </button>
+            </div>
+          </div>
+          <p id="bulkError4" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i> Please confirm excluded cards are removed and enter at least 1 card to submit.
+          </p>
+        </div>
+
+        <!-- STEP 5 -->
+        <div id="bulkPanelDone" class="hidden space-y-6">
+          <div class="bg-lucky-50 border border-lucky-200 rounded-2xl p-6 text-center">
+            <div class="w-14 h-14 bg-lucky-600 text-white rounded-full flex items-center justify-center text-2xl mx-auto mb-3 shadow">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <h4 class="text-2xl font-extrabold text-gray-900">Submission Received!</h4>
+            <p class="text-sm text-gray-600 max-w-xl mx-auto mt-1">
+              Save or send your submission summary below. <strong>Do not ship cards until confirmed</strong>—or bring your Submission ID directly to the Lucky Bros TCG counter!
+            </p>
+          </div>
+
+          <div id="bulkReceiptBox" class="bg-gray-50 border border-gray-200 rounded-2xl p-5 font-mono text-xs text-gray-800 whitespace-pre-wrap leading-relaxed"></div>
+
+          <div class="flex flex-wrap gap-3 justify-center">
+            <button type="button" onclick="copyBulkReceipt()" id="btnCopyReceipt" class="bg-lucky-600 hover:bg-lucky-700 text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition-colors">
+              <i class="fa-solid fa-copy mr-1.5"></i> Copy Summary
+            </button>
+            <a id="btnEmailReceipt" href="#" class="bg-gray-900 hover:bg-gray-800 text-white font-bold text-sm px-5 py-3 rounded-xl shadow transition-colors">
+              <i class="fa-solid fa-envelope mr-1.5"></i> Email Summary to Shop
+            </a>
+            <a href="tel:4175403329" class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 font-bold text-sm px-5 py-3 rounded-xl transition-colors">
+              <i class="fa-solid fa-phone mr-1.5 text-lucky-600"></i> Call Store
+            </a>
+            <button type="button" onclick="resetBulkWizard()" class="text-xs font-semibold text-gray-500 hover:text-gray-800 px-3 py-2">
+              Start Another Submission
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    const bulkState = {
+      payout: 'Store Credit',
+      method: 'In-Store Drop-Off',
+      langOk: null,
+      condOk: null,
+      prepOk: null,
+      receiptText: ''
+    };
+
+    function setBulkPayout(choice) {
+      bulkState.payout = choice;
+      const creditBtn = document.getElementById('btnPayoutCredit');
+      const cashBtn = document.getElementById('btnPayoutCash');
+      if (choice === 'Store Credit') {
+        creditBtn.className = 'p-3 rounded-xl border-2 border-lucky-600 bg-lucky-50 text-left transition-all';
+        cashBtn.className = 'p-3 rounded-xl border-2 border-gray-200 bg-white text-left hover:border-gray-300 transition-all';
+      } else {
+        cashBtn.className = 'p-3 rounded-xl border-2 border-lucky-600 bg-lucky-50 text-left transition-all';
+        creditBtn.className = 'p-3 rounded-xl border-2 border-gray-200 bg-white text-left hover:border-gray-300 transition-all';
+      }
+    }
+
+    function setBulkMethod(choice) {
+      bulkState.method = choice;
+      const storeBtn = document.getElementById('btnMethodStore');
+      const shipBtn = document.getElementById('btnMethodShip');
+      if (choice === 'In-Store Drop-Off') {
+        storeBtn.className = 'p-3 rounded-xl border-2 border-lucky-600 bg-lucky-50 text-left transition-all';
+        shipBtn.className = 'p-3 rounded-xl border-2 border-gray-200 bg-white text-left hover:border-gray-300 transition-all';
+      } else {
+        shipBtn.className = 'p-3 rounded-xl border-2 border-lucky-600 bg-lucky-50 text-left transition-all';
+        storeBtn.className = 'p-3 rounded-xl border-2 border-gray-200 bg-white text-left hover:border-gray-300 transition-all';
+      }
+    }
+
+    function goToBulkStep(step) {
+      if (step === 2) {
+        const name = document.getElementById('bulkName').value.trim();
+        const email = document.getElementById('bulkEmail').value.trim();
+        if (!name || !email || !email.includes('@')) {
+          document.getElementById('bulkError1').classList.remove('hidden');
+          return;
+        }
+        document.getElementById('bulkError1').classList.add('hidden');
+      }
+
+      ['bulkPanel1', 'bulkPanel2', 'bulkPanel3', 'bulkPanel4', 'bulkPanelDone'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(`bulkPanel${step}`).classList.remove('hidden');
+
+      const meta = {
+        1: ['Step 1 of 4 · Contact & Payout', 'Start Your Bulk Submission'],
+        2: ['Step 2 of 4 · Eligibility Check', 'Language Verification'],
+        3: ['Step 3 of 4 · Condition Standards', 'Card Condition Check'],
+        4: ['Step 4 of 4 · Preparation & Quantities', 'Prep Check & Payout Estimate']
+      };
+      document.getElementById('bulkStepBadge').textContent = meta[step][0];
+      document.getElementById('bulkStepTitle').textContent = meta[step][1];
+
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`bulkDot${i}`);
+        dot.className = i <= step
+          ? 'w-8 h-2 rounded-full bg-lucky-600 transition-all'
+          : 'w-8 h-2 rounded-full bg-gray-200 transition-all';
+      }
+    }
+
+    function selectBulkCheck(type, isYes) {
+      if (type === 'lang') {
+        bulkState.langOk = isYes;
+        document.getElementById('btnLangYes').className = isYes
+          ? 'p-4 rounded-xl border-2 border-lucky-600 bg-lucky-50 text-left transition-all'
+          : 'p-4 rounded-xl border-2 border-gray-200 bg-white text-left transition-all';
+        document.getElementById('btnLangNo').className = !isYes
+          ? 'p-4 rounded-xl border-2 border-red-500 bg-red-50 text-left transition-all'
+          : 'p-4 rounded-xl border-2 border-gray-200 bg-white text-left transition-all';
+        document.getElementById('bulkWarnLang').classList.toggle('hidden', isYes);
+        document.getElementById('btnNext2').disabled = !isYes;
+      }
+
+      if (type === 'cond') {
+        bulkState.condOk = isYes;
+        document.getElementById('btnCondYes').className = isYes
+          ? 'p-4 rounded-xl border-2 border-lucky-600 bg-lucky-50 text-left transition-all'
+          : 'p-4 rounded-xl border-2 border-gray-200 bg-white text-left transition-all';
+        document.getElementById('btnCondNo').className = !isYes
+          ? 'p-4 rounded-xl border-2 border-red-500 bg-red-50 text-left transition-all'
+          : 'p-4 rounded-xl border-2 border-gray-200 bg-white text-left transition-all';
+        document.getElementById('bulkWarnCond').classList.toggle('hidden', isYes);
+        document.getElementById('btnNext3').disabled = !isYes;
+      }
+
+      if (type === 'prep') {
+        bulkState.prepOk = isYes;
+        document.getElementById('btnPrepYes').className = isYes
+          ? 'p-3.5 rounded-xl border-2 border-lucky-600 bg-lucky-50 text-left transition-all'
+          : 'p-3.5 rounded-xl border-2 border-gray-200 bg-white text-left transition-all';
+        document.getElementById('btnPrepNo').className = !isYes
+          ? 'p-3.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-left transition-all'
+          : 'p-3.5 rounded-xl border-2 border-gray-200 bg-white text-left transition-all';
+        document.getElementById('bulkWarnPrep').classList.toggle('hidden', isYes);
+        calculateBulkEstimate();
+      }
+    }
+
+    function getBulkQuantities() {
+      return {
+        pokeCU: Math.max(0, parseInt(document.getElementById('qtyPokeCU').value) || 0),
+        pokeHolo: Math.max(0, parseInt(document.getElementById('qtyPokeHolo').value) || 0),
+        pokeEX: Math.max(0, parseInt(document.getElementById('qtyPokeEX').value) || 0),
+        pokeFA: Math.max(0, parseInt(document.getElementById('qtyPokeFA').value) || 0),
+        pokeEnergy: Math.max(0, parseInt(document.getElementById('qtyPokeEnergy').value) || 0),
+        mtg: Math.max(0, parseInt(document.getElementById('qtyMTG').value) || 0),
+        lorcana: Math.max(0, parseInt(document.getElementById('qtyLorcana').value) || 0)
+      };
+    }
+
+    function calculateBulkEstimate() {
+      const q = getBulkQuantities();
+      const totalCards = q.pokeCU + q.pokeHolo + q.pokeEX + q.pokeFA + q.pokeEnergy + q.mtg + q.lorcana;
+
+      const cash =
+        (q.pokeCU / 1000) * 20.00 +
+        (q.pokeHolo / 1000) * 50.00 +
+        q.pokeEX * 0.70 +
+        q.pokeFA * 0.75 +
+        (q.pokeEnergy / 1000) * 10.00 +
+        (q.mtg / 1000) * 8.00 +
+        (q.lorcana / 1000) * 10.00;
+
+      const credit =
+        (q.pokeCU / 1000) * 25.00 +
+        (q.pokeHolo / 1000) * 60.00 +
+        q.pokeEX * 0.75 +
+        q.pokeFA * 0.90 +
+        (q.pokeEnergy / 1000) * 12.00 +
+        (q.mtg / 1000) * 10.00 +
+        (q.lorcana / 1000) * 12.00;
+
+      document.getElementById('estTotalCards').textContent = totalCards.toLocaleString();
+      document.getElementById('estCashTotal').textContent = `$${cash.toFixed(2)}`;
+      document.getElementById('estCreditTotal').textContent = `$${credit.toFixed(2)}`;
+
+      document.getElementById('btnSubmitBulk').disabled = !(bulkState.prepOk === true && totalCards > 0);
+      return { q, totalCards, cash, credit };
+    }
+
+    function submitBulkForm() {
+      const { q, totalCards, cash, credit } = calculateBulkEstimate();
+      if (bulkState.prepOk !== true || totalCards <= 0) {
+        document.getElementById('bulkError4').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('bulkError4').classList.add('hidden');
+
+      const subId = 'LB-' + Math.floor(100000 + Math.random() * 900000);
+      const name = document.getElementById('bulkName').value.trim();
+      const email = document.getElementById('bulkEmail').value.trim();
+
+      const lines = [
+        `LUCKY BROS TCG — BULK SUBMISSION SUMMARY`,
+        `Submission ID: ${subId}`,
+        `Seller: ${name} (${email})`,
+        `Method: ${bulkState.method} | Payout: ${bulkState.payout}`,
+        `Eligibility: English (Yes) · 95%+ Near Mint (Yes) · Excluded Removed (Yes)`,
+        `--------------------------------------------------`
+      ];
+      if (q.pokeCU) lines.push(`• Pokémon Commons & Uncommons: ${q.pokeCU.toLocaleString()}`);
+      if (q.pokeHolo) lines.push(`• Pokémon Holos & Reverse Holos: ${q.pokeHolo.toLocaleString()}`);
+      if (q.pokeEX) lines.push(`• Pokémon EX & V Cards: ${q.pokeEX.toLocaleString()}`);
+      if (q.pokeFA) lines.push(`• Pokémon Full Art Cards: ${q.pokeFA.toLocaleString()}`);
+      if (q.pokeEnergy) lines.push(`• Pokémon Basic Energy: ${q.pokeEnergy.toLocaleString()}`);
+      if (q.mtg) lines.push(`• Magic: The Gathering Bulk: ${q.mtg.toLocaleString()}`);
+      if (q.lorcana) lines.push(`• Disney Lorcana Bulk: ${q.lorcana.toLocaleString()}`);
+      lines.push(`--------------------------------------------------`);
+      lines.push(`Total Cards: ${totalCards.toLocaleString()}`);
+      lines.push(`Estimated Cash Payout: $${cash.toFixed(2)}`);
+      lines.push(`Estimated Store Credit Payout: $${credit.toFixed(2)}`);
+
+      bulkState.receiptText = lines.join('\n');
+      document.getElementById('bulkReceiptBox').textContent = bulkState.receiptText;
+
+      const subject = encodeURIComponent(`Bulk Submission ${subId} - ${name}`);
+      const body = encodeURIComponent(bulkState.receiptText);
+      document.getElementById('btnEmailReceipt').href = `mailto:?subject=${subject}&body=${body}`;
+
+      document.getElementById('bulkPanel4').classList.add('hidden');
+      document.getElementById('bulkPanelDone').classList.remove('hidden');
+      document.getElementById('bulkStepBadge').textContent = 'Complete · Ready for Drop-Off or Review';
+      document.getElementById('bulkStepTitle').textContent = `Reference #${subId}`;
+    }
+
+    function copyBulkReceipt() {
+      navigator.clipboard.writeText(bulkState.receiptText).then(() => {
+        const btn = document.getElementById('btnCopyReceipt');
+        btn.innerHTML = '<i class="fa-solid fa-check mr-1.5"></i> Copied to Clipboard!';
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-solid fa-copy mr-1.5"></i> Copy Summary';
+        }, 2500);
+      });
+    }
+
+    function resetBulkWizard() {
+      ['qtyPokeCU', 'qtyPokeHolo', 'qtyPokeEX', 'qtyPokeFA', 'qtyPokeEnergy', 'qtyMTG', 'qtyLorcana'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      bulkState.langOk = null;
+      bulkState.condOk = null;
+      bulkState.prepOk = null;
+      document.getElementById('btnNext2').disabled = true;
+      document.getElementById('btnNext3').disabled = true;
+      calculateBulkEstimate();
+      goToBulkStep(1);
+    }
+  </script>
+
+</body>
+</html>
