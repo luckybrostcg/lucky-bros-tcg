@@ -8,75 +8,179 @@
   <script src="layout.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 </head>
-<body class="bg-lucky-50 text-gray-800 font-sans antialiased flex flex-col min-h-screen">
+<body class="bg-[#121212] text-[#EAE6DF] font-sans antialiased flex flex-col min-h-screen">
 
   <div id="site-nav"></div>
 
-  <main class="py-12 flex-grow">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <h1 class="text-sm font-bold text-lucky-600 uppercase tracking-widest mb-2">Cafe & Snacks</h1>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">The Lucky Bros Menu</h2>
-        <p class="text-gray-600 text-sm max-w-xl mx-auto">
-          Handcrafted boba milk teas, Vietnamese coffee, fruit smoothies, and table snacks. Use your bulk trade-in store credit on any drink!
+  <main class="py-16 md:py-24 flex-grow">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Editorial Menu Header -->
+      <div class="text-center max-w-2xl mx-auto mb-16 pb-12 border-b border-[#D5C3A1]/15">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#9E988E] mb-3">
+          Cafe &amp; Snacks
+        </p>
+        <h1 class="font-serif text-4xl md:text-5xl text-[#D5C3A1] font-normal tracking-wide mb-4">
+          The Lucky Bros Menu
+        </h1>
+        <p class="text-[#9E988E] text-sm font-light leading-relaxed">
+          Handcrafted boba milk teas, Vietnamese coffee, fruit smoothies, and table snacks. Use your
+          <a href="bulk.html" class="text-[#D5C3A1] underline underline-offset-4 hover:text-[#EAE6DF] transition-colors">bulk trade-in store credit</a>
+          on any drink.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Category 1 -->
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-lucky-100">
-          <div class="w-12 h-12 bg-lucky-100 text-lucky-600 rounded-xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-mug-hot"></i></div>
-          <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">Boba & Milk Teas</h3>
-          <ul class="space-y-3 text-sm text-gray-600">
-            <li><strong>Traditional Thai Tea</strong></li>
-            <li><strong>Classic Green Milk Tea</strong></li>
-            <li><strong>Hokkaido Black Milk Tea</strong></li>
-            <li><strong>Tiger Brown Sugar Milk Tea</strong></li>
-            <li><strong>Caramel Black & Thai Tea</strong></li>
-            <li><strong>Taro & Peppermint Milk Tea</strong></li>
-            <li><strong>Butterfly Pea Teas</strong> (Honeydew, Passion Fruit, Dragon Fruit)</li>
-            <li><strong>Shaken Fruit Teas</strong> (Peach Oolong, Lychee, Mango, Strawberry, Dragon Fruit, Honeydew, Passion Fruit)</li>
-            <li><strong>Winter Melon Series</strong> (Classic, Milk Tea, Taro, Chai, Mango, Strawberry, Peach)</li>
+      <!-- Menu Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+
+        <!-- Category 1: Boba & Milk Teas -->
+        <div class="bg-[#181818] p-8 border border-[#D5C3A1]/20">
+          <div class="flex items-center justify-between border-b border-[#D5C3A1]/20 pb-4 mb-6">
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.25em] text-[#9E988E] mb-1">01 &mdash; Signature</span>
+              <h2 class="font-serif text-2xl text-[#D5C3A1]">Boba &amp; Milk Teas</h2>
+            </div>
+            <i class="fa-solid fa-mug-hot text-[#D5C3A1]/70 text-lg"></i>
+          </div>
+
+          <ul class="space-y-3.5 text-sm font-light text-[#9E988E]">
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Traditional Thai Tea</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Classic Green Milk Tea</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Hokkaido Black Milk Tea</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Tiger Brown Sugar Milk Tea</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Caramel Black &amp; Thai Tea</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Taro &amp; Peppermint Milk Tea</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block mb-0.5">Butterfly Pea Teas</strong>
+              <span class="text-xs leading-relaxed block">Honeydew, Passion Fruit, Dragon Fruit</span>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block mb-0.5">Shaken Fruit Teas</strong>
+              <span class="text-xs leading-relaxed block">Peach Oolong, Lychee, Mango, Strawberry, Dragon Fruit, Honeydew, Passion Fruit</span>
+            </li>
+            <li>
+              <strong class="font-medium text-[#EAE6DF] block mb-0.5">Winter Melon Series</strong>
+              <span class="text-xs leading-relaxed block">Classic, Milk Tea, Taro, Chai, Mango, Strawberry, Peach</span>
+            </li>
           </ul>
         </div>
 
-        <!-- Category 2 -->
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-lucky-100">
-          <div class="w-12 h-12 bg-lucky-100 text-lucky-600 rounded-xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-coffee"></i></div>
-          <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">Coffee & Espresso</h3>
-          <ul class="space-y-3 text-sm text-gray-600">
-            <li><strong>Vietnamese Iced Coffee</strong></li>
-            <li><strong>Brown Sugar Viet Latte</strong></li>
-            <li><strong>Matcha Viet Latte</strong></li>
-            <li><strong>Pumpkin Spice Latte & Thai Tea</strong></li>
-            <li><strong>Espresso & Americano</strong></li>
-            <li><strong>Caffè Latte & Cappuccino</strong></li>
-            <li><strong>Caffè Mocha</strong></li>
-            <li><strong>House Drip & Cold Brew</strong></li>
+        <!-- Category 2: Coffee & Espresso -->
+        <div class="bg-[#181818] p-8 border border-[#D5C3A1]/20">
+          <div class="flex items-center justify-between border-b border-[#D5C3A1]/20 pb-4 mb-6">
+            <div>
+              <span class="block text-[10px] uppercase tracking-[0.25em] text-[#9E988E] mb-1">02 &mdash; Roast</span>
+              <h2 class="font-serif text-2xl text-[#D5C3A1]">Coffee &amp; Espresso</h2>
+            </div>
+            <i class="fa-solid fa-coffee text-[#D5C3A1]/70 text-lg"></i>
+          </div>
+
+          <ul class="space-y-3.5 text-sm font-light text-[#9E988E]">
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Vietnamese Iced Coffee</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Brown Sugar Viet Latte</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Matcha Viet Latte</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Pumpkin Spice Latte &amp; Thai Tea</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Espresso &amp; Americano</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Caff&egrave; Latte &amp; Cappuccino</strong>
+            </li>
+            <li class="pb-3 border-b border-[#D5C3A1]/10">
+              <strong class="font-medium text-[#EAE6DF] block">Caff&egrave; Mocha</strong>
+            </li>
+            <li>
+              <strong class="font-medium text-[#EAE6DF] block">House Drip &amp; Cold Brew</strong>
+            </li>
           </ul>
         </div>
 
-        <!-- Category 3 & 4 -->
+        <!-- Category 3 & 4: Smoothies & Table Snacks -->
         <div class="flex flex-col gap-8">
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-lucky-100">
-            <div class="w-12 h-12 bg-lucky-100 text-lucky-600 rounded-xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-blender"></i></div>
-            <h3 class="text-xl font-bold text-gray-900 mb-4 border-b pb-2">Smoothies & Milk</h3>
-            <ul class="space-y-3 text-sm text-gray-600">
-              <li><strong>Blended Smoothies:</strong> Mango Strawberry, Dragon Fruit Passion, Oreo Hokkaido, Taro, Honeydew</li>
-              <li><strong>Matcha Bar:</strong> Classic, Strawberry</li>
-              <li><strong>Fresh Milk (No Caffeine):</strong> Tiger Brown Sugar, Taro, Coconut Taro, Spiced Chai</li>
+
+          <!-- Smoothies & Milk -->
+          <div class="bg-[#181818] p-8 border border-[#D5C3A1]/20">
+            <div class="flex items-center justify-between border-b border-[#D5C3A1]/20 pb-4 mb-6">
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.25em] text-[#9E988E] mb-1">03 &mdash; Chilled</span>
+                <h2 class="font-serif text-2xl text-[#D5C3A1]">Smoothies &amp; Milk</h2>
+              </div>
+              <i class="fa-solid fa-blender text-[#D5C3A1]/70 text-lg"></i>
+            </div>
+
+            <ul class="space-y-4 text-sm font-light text-[#9E988E]">
+              <li class="pb-3.5 border-b border-[#D5C3A1]/10">
+                <strong class="font-medium text-[#EAE6DF] block mb-0.5">Blended Smoothies</strong>
+                <span class="text-xs leading-relaxed block">Mango Strawberry, Dragon Fruit Passion, Oreo Hokkaido, Taro, Honeydew</span>
+              </li>
+              <li class="pb-3.5 border-b border-[#D5C3A1]/10">
+                <strong class="font-medium text-[#EAE6DF] block mb-0.5">Matcha Bar</strong>
+                <span class="text-xs leading-relaxed block">Classic, Strawberry</span>
+              </li>
+              <li>
+                <strong class="font-medium text-[#EAE6DF] block mb-0.5">Fresh Milk (No Caffeine)</strong>
+                <span class="text-xs leading-relaxed block">Tiger Brown Sugar, Taro, Coconut Taro, Spiced Chai</span>
+              </li>
             </ul>
           </div>
-          <div class="bg-white p-6 rounded-2xl shadow-sm border border-lucky-100">
-            <div class="w-12 h-12 bg-lucky-100 text-lucky-600 rounded-xl flex items-center justify-center text-xl mb-4"><i class="fa-solid fa-cookie-bite"></i></div>
-            <h3 class="text-xl font-bold text-gray-900 mb-2 border-b pb-2">Table Snacks</h3>
-            <ul class="space-y-2 text-sm text-gray-600">
-              <li>Assorted Chips & Pretzels</li>
-              <li>Crackers & Cookies</li>
+
+          <!-- Table Snacks -->
+          <div class="bg-[#181818] p-8 border border-[#D5C3A1]/20">
+            <div class="flex items-center justify-between border-b border-[#D5C3A1]/20 pb-4 mb-6">
+              <div>
+                <span class="block text-[10px] uppercase tracking-[0.25em] text-[#9E988E] mb-1">04 &mdash; Provisions</span>
+                <h2 class="font-serif text-2xl text-[#D5C3A1]">Table Snacks</h2>
+              </div>
+              <i class="fa-solid fa-cookie-bite text-[#D5C3A1]/70 text-lg"></i>
+            </div>
+
+            <ul class="space-y-3 text-sm font-light text-[#9E988E]">
+              <li class="pb-2.5 border-b border-[#D5C3A1]/10 text-[#EAE6DF]">
+                Assorted Chips &amp; Pretzels
+              </li>
+              <li class="text-[#EAE6DF]">
+                Crackers &amp; Cookies
+              </li>
             </ul>
           </div>
+
         </div>
+
       </div>
+
+      <!-- Order Ahead Callout -->
+      <div class="mt-16 pt-10 border-t border-[#D5C3A1]/15 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#9E988E] text-center sm:text-left">
+          Heading to the shop for game night? Call ahead to have your drinks waiting.
+        </p>
+        <a
+          href="tel:4175403329"
+          class="border border-[#D5C3A1] text-[#D5C3A1] hover:bg-[#D5C3A1] hover:text-[#121212] text-xs uppercase tracking-[0.22em] py-3 px-7 transition-colors whitespace-nowrap"
+        >
+          Order Ahead &bull; (417) 540-3329
+        </a>
+      </div>
+
     </div>
   </main>
 
