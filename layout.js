@@ -1,15 +1,15 @@
-// Shared Tailwind brand colors mapped to the Luxury Editorial Gold palette
+// Shared Tailwind colors and fonts from the original site
 tailwind.config = {
   theme: {
     extend: {
       colors: {
         lucky: {
-          50: '#F7F3EB',
-          100: '#EDE4D3',
-          500: '#D5C3A1',
-          600: '#C4AE84',
-          700: '#A89166',
-          800: '#85704A',
+          50: '#ecfdf5',
+          100: '#d1fae5',
+          500: '#10B981',
+          600: '#059669',
+          700: '#047857',
+          800: '#065f46',
         },
         noir: {
           950: '#0D0D0D',
@@ -19,19 +19,19 @@ tailwind.config = {
         }
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        script: ['"Great Vibes"', 'cursive'],
-        sans: ['"Montserrat"', 'sans-serif'],
+        serif: ['Nunito', 'ui-rounded', 'system-ui', 'sans-serif'],
+        script: ['Nunito', 'ui-rounded', 'system-ui', 'sans-serif'],
+        sans: ['Nunito', 'ui-rounded', 'system-ui', 'sans-serif'],
       }
     }
   }
 };
 
-// Inject Editorial Typography & Dark Matte Theme Overrides across all pages
+// Apply friendly typography and the green palette while preserving dark surfaces
 (function injectEditorialTheme() {
   const fontLink = document.createElement('link');
   fontLink.rel = 'stylesheet';
-  fontLink.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap';
+  fontLink.href = 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap';
   document.head.appendChild(fontLink);
 
   const style = document.createElement('style');
@@ -39,10 +39,10 @@ tailwind.config = {
     :root {
       --bg-canvas: #121212;
       --bg-surface: #181818;
-      --text-gold: #D5C3A1;
-      --text-ivory: #EAE6DF;
-      --text-stone: #9E988E;
-      --border-hairline: rgba(213, 195, 161, 0.22);
+      --text-brand: #10B981;
+      --text-primary: #F3F4F6;
+      --text-muted: #9CA3AF;
+      --border-accent: rgba(16, 185, 129, 0.22);
     }
 
     * {
@@ -51,64 +51,107 @@ tailwind.config = {
 
     html, body {
       background-color: var(--bg-canvas) !important;
-      color: var(--text-ivory) !important;
-      font-family: 'Montserrat', sans-serif !important;
+      color: var(--text-primary) !important;
+      font-family: Nunito, ui-rounded, system-ui, sans-serif !important;
+      font-size: 1.0625rem;
+      font-weight: 500;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .editorial-serif {
-      font-family: 'Cormorant Garamond', Georgia, serif !important;
-      color: var(--text-gold);
-      font-weight: 400;
+    h1, h2, h3, h4, .editorial-serif {
+      font-family: Nunito, ui-rounded, system-ui, sans-serif !important;
+      color: var(--text-brand);
+      font-weight: 900 !important;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem) !important;
+      line-height: 1.05;
+    }
+
+    h2 {
+      font-size: clamp(1.875rem, 3.8vw, 2.75rem) !important;
+      line-height: 1.1;
+    }
+
+    h3 {
+      font-size: clamp(1.5rem, 2.6vw, 2rem) !important;
+      line-height: 1.15;
+    }
+
+    h4 {
+      font-size: clamp(1.25rem, 2vw, 1.5rem) !important;
+      line-height: 1.2;
+    }
+
+    .text-xs {
+      font-size: 0.875rem !important;
+    }
+
+    .text-sm {
+      font-size: 1rem !important;
+    }
+
+    .text-base {
+      font-size: 1.125rem !important;
+    }
+
+    .text-lg {
+      font-size: 1.25rem !important;
+    }
+
+    .font-light {
+      font-weight: 500 !important;
     }
 
     /* Smoothly adapt existing light-mode Tailwind cards/sections on inner pages */
     .bg-white, .bg-gray-50, .bg-gray-100 {
       background-color: var(--bg-surface) !important;
-      color: var(--text-ivory) !important;
+      color: var(--text-primary) !important;
     }
 
     .text-gray-900, .text-gray-800 {
-      color: var(--text-gold) !important;
+      color: var(--text-primary) !important;
     }
 
     .text-gray-700, .text-gray-600, .text-gray-500 {
-      color: var(--text-stone) !important;
+      color: var(--text-muted) !important;
     }
 
     .border-gray-100, .border-gray-200, .border-gray-300 {
-      border-color: var(--border-hairline) !important;
+      border-color: var(--border-accent) !important;
     }
 
     input, select, textarea {
       background-color: #121212 !important;
-      color: var(--text-ivory) !important;
-      border-color: var(--border-hairline) !important;
+      color: var(--text-primary) !important;
+      border-color: var(--border-accent) !important;
     }
 
     input::placeholder, textarea::placeholder {
-      color: #6E6961 !important;
+      color: #6B7280 !important;
     }
 
     /* Editorial Navigation Links */
     .ed-nav-link {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.22em;
+      font-family: Nunito, ui-rounded, system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-stone);
+      color: var(--text-muted);
       transition: color 0.25s ease;
       white-space: nowrap;
     }
 
     .ed-nav-link:hover,
     .ed-nav-link.active {
-      color: var(--text-gold);
+      color: var(--text-brand);
     }
 
     .ed-nav-link.active {
-      border-bottom: 1px solid var(--text-gold);
+      border-bottom: 1px solid var(--text-brand);
       padding-bottom: 3px;
     }
   `;
@@ -127,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const rightLinks = [
     { href: 'menu.html', label: 'The Menu' },
     { href: 'index.html#events', label: 'Events' },
-    { href: 'tel:4175403329', label: 'Order Ahead' },
+    { href: 'tel:9189285223', label: 'Order Ahead' },
   ];
 
   const allMobileLinks = [
@@ -150,8 +193,8 @@ document.addEventListener('DOMContentLoaded', () => {
     .map((link) => {
       const isActive = currentPage === link.href;
       const classes = isActive
-        ? 'block py-2.5 text-xs uppercase tracking-[0.22em] text-[#D5C3A1] border-l-2 border-[#D5C3A1] pl-3'
-        : 'block py-2.5 text-xs uppercase tracking-[0.22em] text-[#9E988E] hover:text-[#D5C3A1] pl-3';
+        ? 'block py-2.5 text-sm font-extrabold uppercase tracking-[0.16em] text-[#10B981] border-l-2 border-[#10B981] pl-3'
+        : 'block py-2.5 text-sm font-extrabold uppercase tracking-[0.16em] text-[#9CA3AF] hover:text-[#10B981] pl-3';
       return `<a href="${link.href}" class="${classes}">${link.label}</a>`;
     })
     .join('');
@@ -159,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const navContainer = document.getElementById('site-nav');
   if (navContainer) {
     navContainer.innerHTML = `
-      <header class="bg-[#121212]/95 backdrop-blur-sm sticky top-0 z-50 border-b border-[#D5C3A1]/15">
+      <header class="bg-[#121212]/95 backdrop-blur-sm sticky top-0 z-50 border-b border-[#10B981]/15">
         <div class="max-w-6xl mx-auto px-6 py-6 md:py-8">
           <!-- Desktop Split Editorial Header -->
           <div class="hidden md:grid grid-cols-[1fr_auto_1fr] items-center gap-8">
@@ -168,10 +211,10 @@ document.addEventListener('DOMContentLoaded', () => {
             </nav>
 
             <a href="index.html" class="text-center group px-4">
-              <span class="block font-serif text-3xl lg:text-4xl tracking-[0.16em] text-[#D5C3A1] uppercase leading-none">
+              <span class="block font-serif font-extrabold text-3xl lg:text-4xl tracking-[0.1em] text-[#10B981] uppercase leading-none">
                 Lucky Bros TCG
               </span>
-              <span class="block font-script text-xl lg:text-2xl text-[#9E988E] mt-1 tracking-normal">
+              <span class="block font-script font-semibold text-lg lg:text-xl text-[#9CA3AF] mt-1 tracking-normal">
                 curated cards &amp; craft cafe
               </span>
             </a>
@@ -184,10 +227,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Mobile Header -->
           <div class="flex md:hidden items-center justify-between">
             <a href="index.html" class="text-left">
-              <span class="block font-serif text-xl tracking-[0.14em] text-[#D5C3A1] uppercase leading-none">
+              <span class="block font-serif font-extrabold text-xl tracking-[0.08em] text-[#10B981] uppercase leading-none">
                 Lucky Bros TCG
               </span>
-              <span class="block font-script text-base text-[#9E988E] mt-0.5">
+              <span class="block font-script font-semibold text-sm text-[#9CA3AF] mt-0.5">
                 curated cards &amp; craft cafe
               </span>
             </a>
@@ -195,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <button
               id="mobileMenuBtn"
               type="button"
-              class="p-2 text-[#D5C3A1] border border-[#D5C3A1]/25 hover:border-[#D5C3A1]"
+              class="p-2 text-[#10B981] border border-[#10B981]/25 hover:border-[#10B981]"
               aria-label="Toggle Menu"
             >
               <i class="fa-solid fa-bars text-base"></i>
@@ -204,14 +247,14 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
 
         <!-- Mobile Drawer -->
-        <div id="mobileMenuDrawer" class="hidden md:hidden bg-[#121212] border-t border-[#D5C3A1]/15 px-6 py-5 space-y-2">
+        <div id="mobileMenuDrawer" class="hidden md:hidden bg-[#121212] border-t border-[#10B981]/15 px-6 py-5 space-y-2">
           ${mobileLinksHTML}
-          <div class="pt-4 mt-3 border-t border-[#D5C3A1]/15">
+          <div class="pt-4 mt-3 border-t border-[#10B981]/15">
             <a
-              href="tel:4175403329"
-              class="block text-center py-3 border border-[#D5C3A1] text-[#D5C3A1] hover:bg-[#D5C3A1] hover:text-[#121212] text-xs uppercase tracking-[0.22em] transition-colors"
+              href="tel:9189285223"
+              class="block text-center py-3 border border-[#10B981] text-[#10B981] hover:bg-[#10B981] hover:text-[#121212] text-sm font-extrabold uppercase tracking-[0.16em] transition-colors"
             >
-              Order Ahead &bull; (417) 540-3329
+              Order Ahead &bull; (918) 928-5223
             </a>
           </div>
         </div>
@@ -226,13 +269,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const footerContainer = document.getElementById('site-footer');
   if (footerContainer) {
     footerContainer.innerHTML = `
-      <footer class="bg-[#121212] border-t border-[#D5C3A1]/20 py-14 mt-auto">
+      <footer class="bg-[#121212] border-t border-[#10B981]/20 py-14 mt-auto">
         <div class="max-w-5xl mx-auto px-6 text-center">
           <a href="index.html" class="inline-block mb-6">
-            <span class="block font-serif text-2xl tracking-[0.16em] text-[#D5C3A1] uppercase">
+            <span class="block font-serif font-extrabold text-2xl tracking-[0.1em] text-[#10B981] uppercase">
               Lucky Bros TCG
             </span>
-            <span class="block font-script text-lg text-[#9E988E] mt-0.5">
+            <span class="block font-script font-semibold text-base text-[#9CA3AF] mt-0.5">
               curated cards &amp; craft cafe
             </span>
           </a>
@@ -244,7 +287,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <a href="bulk.html" class="ed-nav-link">Sell Your Bulk</a>
           </div>
 
-          <p class="text-[#9E988E] text-[11px] uppercase tracking-[0.2em]">
+          <p class="text-[#9CA3AF] text-sm mb-6">
+            Contact:
+            <a href="mailto:hello@luckybrostcg.com" class="text-[#10B981] hover:underline">hello@luckybrostcg.com</a>
+          </p>
+
+          <p class="text-[#9CA3AF] text-[11px] uppercase tracking-[0.2em]">
             &copy; 2026 Lucky Bros TCG &mdash; All Rights Reserved
           </p>
         </div>
