@@ -109,6 +109,84 @@
     </div>
   </div>
 
+  <!-- Facebook Photos Carousel -->
+  <section id="facebook-posts" class="py-20 border-t border-[#10B981]/15">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-[#9CA3AF] mb-3">From Facebook</p>
+          <h2 class="font-serif text-3xl md:text-4xl text-[#10B981]">Around the Shop</h2>
+        </div>
+        <a
+          href="https://www.facebook.com/profile.php?id=61596749759254"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="micro-cta text-[#10B981]"
+        >
+          Follow us on Facebook &rsaquo;
+        </a>
+      </div>
+
+      <div
+        id="facebook-carousel"
+        class="bg-[#181818] border border-[#10B981]/20 p-3 md:p-4"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Photos from Lucky Bros TCG Facebook posts"
+      >
+        <div class="relative">
+          <a
+            id="facebook-carousel-link"
+            href="https://www.facebook.com/photo/?fbid=122113343733558325&amp;set=pb.61596749759254.-2207520000"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open this photo's Facebook post"
+            class="block"
+          >
+            <img
+              id="facebook-carousel-image"
+              src="carousel/facebook-carousel-1.jpg"
+              alt="Collectible products and a prize machine at Lucky Bros TCG"
+              class="block mx-auto max-w-full max-h-[560px] w-auto object-contain"
+              loading="lazy"
+              decoding="async"
+            >
+          </a>
+          <button
+            type="button"
+            data-carousel-previous
+            aria-label="Previous photo"
+            class="absolute left-5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center border border-[#10B981]/40 bg-[#121212]/90 text-[#F3F4F6] hover:bg-[#10B981] hover:text-[#121212] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#10B981]"
+          >
+            <span aria-hidden="true">&lsaquo;</span>
+          </button>
+          <button
+            type="button"
+            data-carousel-next
+            aria-label="Next photo"
+            class="absolute right-5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center border border-[#10B981]/40 bg-[#121212]/90 text-[#F3F4F6] hover:bg-[#10B981] hover:text-[#121212] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#10B981]"
+          >
+            <span aria-hidden="true">&rsaquo;</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-4">
+          <p id="facebook-carousel-caption" class="text-sm text-[#9CA3AF]">Collectible products and a prize machine at Lucky Bros TCG</p>
+          <div class="flex items-center justify-between sm:justify-end gap-5">
+            <button
+              type="button"
+              id="carousel-autoplay-toggle"
+              aria-label="Pause slideshow"
+              class="text-xs text-[#9CA3AF] hover:text-[#10B981] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#10B981]"
+            >Pause</button>
+            <div id="facebook-carousel-dots" class="flex items-center gap-2" role="group" aria-label="Choose a photo"></div>
+            <p id="facebook-carousel-count" class="text-xs text-[#9CA3AF]" aria-live="off" aria-atomic="true">1 of 3</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- About Us -->
   <section id="about" class="py-20 border-t border-[#10B981]/15">
     <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row items-center gap-12 md:gap-16">
@@ -334,5 +412,153 @@
 
   <div id="site-footer"></div>
 
+  <script>
+    (() => {
+      const defaultPhotos = [
+        {
+          src: "carousel/facebook-carousel-1.jpg",
+          alt: "Collectible products and a prize machine at Lucky Bros TCG",
+          caption: "Collectible products and a prize machine at Lucky Bros TCG",
+          post: "https://www.facebook.com/photo/?fbid=122113343733558325&set=pb.61596749759254.-2207520000"
+        },
+        {
+          src: "carousel/facebook-carousel-2.jpg",
+          alt: "Trading card and collectible displays inside Lucky Bros TCG",
+          caption: "Trading card and collectible displays inside the shop",
+          post: "https://www.facebook.com/photo/?fbid=122113343535558325&set=pb.61596749759254.-2207520000"
+        },
+        {
+          src: "carousel/facebook-carousel-3.jpg",
+          alt: "Cafe counter and drink preparation area at Lucky Bros TCG",
+          caption: "The cafe counter and drink preparation area",
+          post: "https://www.facebook.com/photo/?fbid=122113343163558325&set=pb.61596749759254.-2207520000"
+        }
+      ];
+      const carousel = document.getElementById("facebook-carousel");
+      const image = document.getElementById("facebook-carousel-image");
+      const postLink = document.getElementById("facebook-carousel-link");
+      const caption = document.getElementById("facebook-carousel-caption");
+      const count = document.getElementById("facebook-carousel-count");
+      const dotsContainer = document.getElementById("facebook-carousel-dots");
+      const autoplayToggle = document.getElementById("carousel-autoplay-toggle");
+      const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const autoplayInterval = 5000;
+      let photos = defaultPhotos;
+      let dots = [];
+      let activePhoto = 0;
+      let autoplayTimer = null;
+      let isPaused = reducedMotionPreference.matches;
+      let isHovered = false;
+      let hasFocus = false;
+
+      const showPhoto = (index) => {
+        activePhoto = (index + photos.length) % photos.length;
+        const photo = photos[activePhoto];
+        image.src = photo.src;
+        image.alt = photo.alt;
+        postLink.href = photo.post || photo.src;
+        postLink.setAttribute("aria-label", photo.post ? "Open this photo's Facebook post" : "Open this photo");
+        caption.textContent = photo.caption;
+        count.textContent = `${activePhoto + 1} of ${photos.length}`;
+        dots.forEach((dot, dotIndex) => {
+          const isActive = dotIndex === activePhoto;
+          dot.setAttribute("aria-pressed", String(isActive));
+          dot.classList.toggle("opacity-40", !isActive);
+        });
+      };
+
+      const renderDots = () => {
+        while (dotsContainer.firstChild) {
+          dotsContainer.removeChild(dotsContainer.firstChild);
+        }
+
+        dots = photos.map((_photo, dotIndex) => {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.dataset.carouselSlide = String(dotIndex);
+          dot.setAttribute("aria-label", `Show photo ${dotIndex + 1}`);
+          dot.setAttribute("aria-pressed", "false");
+          dot.className = "w-2.5 h-2.5 rounded-full bg-[#10B981] opacity-40";
+          dot.addEventListener("click", () => showPhoto(dotIndex));
+          dotsContainer.appendChild(dot);
+          return dot;
+        });
+      };
+
+      const updateAutoplay = () => {
+        if (autoplayTimer !== null) {
+          window.clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+
+        autoplayToggle.textContent = isPaused ? "Play" : "Pause";
+        autoplayToggle.setAttribute("aria-label", isPaused ? "Resume slideshow" : "Pause slideshow");
+
+        if (!isPaused && !isHovered && !hasFocus && !document.hidden && photos.length > 1) {
+          autoplayTimer = window.setInterval(() => showPhoto(activePhoto + 1), autoplayInterval);
+        }
+      };
+
+      const loadFolderPhotos = async () => {
+        if (window.location.protocol === "file:") {
+          return;
+        }
+
+        const response = await fetch("carousel-manifest.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`Could not load carousel-manifest.json (${response.status})`);
+        }
+
+        const folderPhotos = await response.json();
+        const isValidPhoto = (photo) =>
+          photo &&
+          typeof photo.src === "string" &&
+          typeof photo.alt === "string" &&
+          typeof photo.caption === "string";
+
+        if (!Array.isArray(folderPhotos) || !folderPhotos.every(isValidPhoto)) {
+          throw new Error("carousel-manifest.json contains invalid photo data");
+        }
+
+        if (folderPhotos.length > 0) {
+          photos = folderPhotos;
+        }
+      };
+
+      carousel.querySelector("[data-carousel-previous]").addEventListener("click", () => showPhoto(activePhoto - 1));
+      carousel.querySelector("[data-carousel-next]").addEventListener("click", () => showPhoto(activePhoto + 1));
+      autoplayToggle.addEventListener("click", () => {
+        isPaused = !isPaused;
+        updateAutoplay();
+      });
+      carousel.addEventListener("pointerenter", () => {
+        isHovered = true;
+        updateAutoplay();
+      });
+      carousel.addEventListener("pointerleave", () => {
+        isHovered = false;
+        updateAutoplay();
+      });
+      carousel.addEventListener("focusin", () => {
+        hasFocus = true;
+        updateAutoplay();
+      });
+      carousel.addEventListener("focusout", (event) => {
+        hasFocus = carousel.contains(event.relatedTarget);
+        updateAutoplay();
+      });
+      document.addEventListener("visibilitychange", updateAutoplay);
+
+      loadFolderPhotos()
+        .catch((error) => {
+          console.error("Unable to load carousel photos from the carousel folder.", error);
+        })
+        .then(() => {
+          renderDots();
+          showPhoto(0);
+          updateAutoplay();
+        });
+    })();
+  </script>
 </body>
 </html>
