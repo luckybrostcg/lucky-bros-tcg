@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+  <title id="title">Creature trading cards</title>
+  <desc id="desc">An original colorful illustration of creature-themed trading cards, energy sparks, and game tokens.</desc>
+  <defs>
+    <linearGradient id="field" x2="0" y2="1">
+      <stop stop-color="#563452"/>
+      <stop offset="1" stop-color="#182e46"/>
+    </linearGradient>
+    <linearGradient id="cardback" x2="0" y2="1">
+      <stop stop-color="#fff2c9"/>
+      <stop offset="1" stop-color="#e4d4a9"/>
+    </linearGradient>
+    <radialGradient id="burst">
+      <stop stop-color="#ffd46c" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffd46c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="440" rx="18" fill="url(#field)"/>
+  <circle cx="402" cy="203" r="180" fill="url(#burst)"/>
+  <path d="m0 350 110-73 90 55 95-87 98 84 99-84 104 91 95-73 109 62v115H0z" fill="#172b3b"/>
+
+  <g transform="translate(155 86) rotate(-11)">
+    <rect width="185" height="267" rx="18" fill="url(#cardback)" stroke="#fff4d8" stroke-width="6"/>
+    <rect x="14" y="14" width="157" height="155" rx="12" fill="#5bb5c7"/>
+    <circle cx="94" cy="90" r="52" fill="#f3c866"/>
+    <path d="M59 106q35-68 70 0l-10 26H69z" fill="#e5765d"/>
+    <circle cx="78" cy="92" r="5" fill="#253544"/>
+    <circle cx="108" cy="92" r="5" fill="#253544"/>
+    <path d="M84 108q10 9 20 0" fill="none" stroke="#253544" stroke-width="4" stroke-linecap="round"/>
+    <path d="M25 193h135m-135 22h102m-102 22h121" stroke="#82765e" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(457 89) rotate(10)">
+    <rect width="185" height="267" rx="18" fill="url(#cardback)" stroke="#fff4d8" stroke-width="6"/>
+    <rect x="14" y="14" width="157" height="155" rx="12" fill="#86b97b"/>
+    <path d="M35 135 77 54l29 41 22-29 36 69z" fill="#e8dc92"/>
+    <path d="M71 117q4-39 34-48 21 29 4 57l-22 18z" fill="#4a8f69"/>
+    <circle cx="97" cy="91" r="4" fill="#fff2bd"/>
+    <path d="M25 193h135m-135 22h102m-102 22h121" stroke="#82765e" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <path d="m398 72 8 21 22 8-22 8-8 22-8-22-22-8 22-8zM94 181l6 15 15 6-15 6-6 15-6-15-15-6 15-6zM697 217l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#ffe481"/>
+  <circle cx="400" cy="342" r="21" fill="#ee7b5d" stroke="#fff0cd" stroke-width="5"/>
+  <circle cx="400" cy="342" r="7" fill="#fff0cd"/>
+  <path d="M381 342h38" stroke="#fff0cd" stroke-width="5"/>
+</svg>

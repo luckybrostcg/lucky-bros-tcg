@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+  <title id="title">Fantasy card game</title>
+  <desc id="desc">An original fantasy illustration of a spellbook, crystal, and glowing arcane symbols.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#181a2d"/>
+      <stop offset="1" stop-color="#39284c"/>
+    </linearGradient>
+    <linearGradient id="book" x2="1" y2="1">
+      <stop stop-color="#91683f"/>
+      <stop offset="1" stop-color="#513b32"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#f8d879" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#f8d879" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="440" rx="18" fill="url(#sky)"/>
+  <circle cx="405" cy="198" r="155" fill="url(#glow)"/>
+  <path d="M0 340 115 220l65 76 90-130 110 157 95-123 100 130 82-107 143 119v98H0z" fill="#171c2b"/>
+  <path d="M0 373 112 282l87 88 100-109 111 111 87-91 98 92 90-110 115 93v84H0z" fill="#111923"/>
+
+  <path d="M212 289q93-49 188 3v111q-95-49-188-3z" fill="url(#book)" stroke="#d3a75c" stroke-width="5"/>
+  <path d="M400 292q95-52 188-3v111q-93-46-188 3z" fill="#684b3b" stroke="#d3a75c" stroke-width="5"/>
+  <path d="M400 292v111" stroke="#e0bd79" stroke-width="5"/>
+  <path d="M245 317q62-25 122 1M245 342q62-25 122 1M436 318q62-26 122-1M436 343q62-26 122-1" fill="none" stroke="#e8d6a5" stroke-width="4" opacity=".8"/>
+
+  <path d="m401 75 58 76-58 81-58-81z" fill="#76d5d0" stroke="#d5fff3" stroke-width="5"/>
+  <path d="m401 75 0 157m-58-81h116m-58-76 58 76-58 81-58-81z" fill="none" stroke="#d5fff3" stroke-width="3" opacity=".8"/>
+  <path d="M401 45v-20m0 238v-20m-112-92h-20m264 0h-20m-191-79-14-14m186 186-14-14m0-158 14-14m-186 186 14-14" stroke="#f8d879" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="401" cy="156" r="7" fill="#fff5c8"/>
+  <path d="M150 97l7 18 18 7-18 7-7 18-7-18-18-7 18-7zM638 180l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" fill="#f8d879"/>
+</svg>

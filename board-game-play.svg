@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+  <title id="title">Board game play</title>
+  <desc id="desc">A colorful board game, cards, dice, and player pieces on a table.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1">
+      <stop stop-color="#252525"/>
+      <stop offset="1" stop-color="#121212"/>
+    </linearGradient>
+    <linearGradient id="table" x2="0" y2="1">
+      <stop stop-color="#24704f"/>
+      <stop offset="1" stop-color="#174b39"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="440" rx="18" fill="url(#background)"/>
+  <path d="M0 350h800v90H0z" fill="#171717"/>
+  <rect x="75" y="52" width="650" height="328" rx="54" fill="#0c3025" opacity=".8"/>
+  <rect x="62" y="38" width="676" height="324" rx="52" fill="url(#table)" stroke="#47a276" stroke-width="4"/>
+
+  <rect x="250" y="100" width="300" height="196" rx="14" fill="#e9d8b5" stroke="#f6edda" stroke-width="5"/>
+  <path d="M280 132h240M280 164h240M280 196h240M280 228h240M280 260h240M312 118v160M344 118v160M376 118v160M408 118v160M440 118v160M472 118v160M504 118v160"
+        fill="none" stroke="#bca982" stroke-width="2" opacity=".8"/>
+  <path d="M290 244c35-72 70 60 106-12s68 44 108-46" fill="none" stroke="#d88a45" stroke-width="8" stroke-linecap="round"/>
+
+  <circle cx="328" cy="210" r="13" fill="#dc5b62"/>
+  <circle cx="400" cy="178" r="13" fill="#59a9d2"/>
+  <circle cx="470" cy="235" r="13" fill="#e5b94c"/>
+  <circle cx="505" cy="155" r="13" fill="#9b78c5"/>
+
+  <g transform="translate(145 130) rotate(-12)">
+    <rect width="62" height="86" rx="8" fill="#f3eee1" stroke="#fff" stroke-width="3"/>
+    <rect x="9" y="10" width="44" height="35" rx="5" fill="#dc5b62"/>
+    <path d="M15 67h32" stroke="#766e60" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(596 218) rotate(13)">
+    <rect width="62" height="86" rx="8" fill="#f3eee1" stroke="#fff" stroke-width="3"/>
+    <rect x="9" y="10" width="44" height="35" rx="5" fill="#59a9d2"/>
+    <path d="M15 67h32" stroke="#766e60" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <g transform="translate(188 259) rotate(-10)">
+    <rect width="48" height="48" rx="9" fill="#f7f3e8" stroke="#d9cfba" stroke-width="3"/>
+    <circle cx="15" cy="15" r="4" fill="#282828"/>
+    <circle cx="33" cy="33" r="4" fill="#282828"/>
+  </g>
+  <g transform="translate(560 112) rotate(12)">
+    <rect width="48" height="48" rx="9" fill="#f7f3e8" stroke="#d9cfba" stroke-width="3"/>
+    <circle cx="15" cy="15" r="4" fill="#282828"/>
+    <circle cx="33" cy="15" r="4" fill="#282828"/>
+    <circle cx="24" cy="24" r="4" fill="#282828"/>
+    <circle cx="15" cy="33" r="4" fill="#282828"/>
+    <circle cx="33" cy="33" r="4" fill="#282828"/>
+  </g>
+
+  <path d="M82 103c34-20 62-15 80 12l18 30-28 18-21-19-30 4-24-21z" fill="#d9a27c"/>
+  <path d="M718 286c-34 20-62 15-80-12l-18-30 28-18 21 19 30-4 24 21z" fill="#c88767"/>
+  <path d="M95 90l-18 13 24 37 25-14zM706 299l18-13-24-37-25 14z" fill="#e8b795"/>
+</svg>

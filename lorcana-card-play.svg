@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="title desc">
+  <title id="title">Storybook trading cards</title>
+  <desc id="desc">An original storybook-inspired scene with a glowing star, moonlit castle, and trading cards.</desc>
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#153950"/>
+      <stop offset="1" stop-color="#382c59"/>
+    </linearGradient>
+    <linearGradient id="card" x2="0" y2="1">
+      <stop stop-color="#f3e5b7"/>
+      <stop offset="1" stop-color="#d8c495"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff3ac" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff3ac" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="440" rx="18" fill="url(#night)"/>
+  <circle cx="418" cy="173" r="150" fill="url(#light)"/>
+  <circle cx="658" cy="84" r="36" fill="#f7e8b3"/>
+  <circle cx="674" cy="72" r="36" fill="#153950"/>
+  <path d="m0 300 94-77 85 66 93-116 106 133 102-94 95 102 100-87 125 82v131H0z" fill="#1b3746"/>
+
+  <path d="M273 301v-88l47-45v-44h50v44l46 45v88z" fill="#e1c892" stroke="#fff1cb" stroke-width="5"/>
+  <path d="M348 169v-59h50v59l34 31v-55h38v54l27 30v102H273v-54z" fill="#c8b47e"/>
+  <path d="M292 234h30v67h-30zm56-20h35v34h-35zm66 20h30v67h-30zm48 8h26v59h-26z" fill="#355269"/>
+  <path d="M337 301v-55q0-24 24-24t24 24v55z" fill="#745277"/>
+
+  <path d="M130 108l17 39 42 4-32 28 10 41-37-22-37 22 10-41-32-28 42-4z" fill="#ffe786" stroke="#fff5c8" stroke-width="4"/>
+  <path d="m183 73 7 17 18 7-18 7-7 18-7-18-18-7 18-7zM579 164l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" fill="#fff0a8"/>
+
+  <g transform="translate(90 267) rotate(-8)">
+    <rect width="104" height="142" rx="12" fill="url(#card)" stroke="#fff1cb" stroke-width="5"/>
+    <rect x="11" y="12" width="82" height="89" rx="7" fill="#7fb2b0"/>
+    <path d="M20 88 45 52l17 19 13-13 13 31z" fill="#f3d37d"/>
+    <path d="M17 119h70m-70 13h49" stroke="#76674e" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(611 265) rotate(8)">
+    <rect width="104" height="142" rx="12" fill="url(#card)" stroke="#fff1cb" stroke-width="5"/>
+    <rect x="11" y="12" width="82" height="89" rx="7" fill="#a77caa"/>
+    <circle cx="52" cy="55" r="24" fill="#f4dc8c"/>
+    <path d="m52 35 6 14 15 6-15 5-6 15-5-15-15-5 15-6z" fill="#fff8d5"/>
+    <path d="M17 119h70m-70 13h49" stroke="#76674e" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
