@@ -8,9 +8,9 @@
             "type": "pwa-chrome",
             "request": "launch",
             "name": "Launch Chrome against local server",
-            "url": "http://localhost:8080",
+            "url": "http://localhost:8081",
             "webRoot": "${workspaceFolder}",
-            "preLaunchTask": "Start local web server"
+            "preLaunchTask": "Start carousel web server (8081)"
         }
     ]
 }

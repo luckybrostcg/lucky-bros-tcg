@@ -2,7 +2,7 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Start local web server",
+            "label": "Start carousel web server (8081)",
             "type": "process",
             "command": "powershell.exe",
             "args": [
@@ -10,7 +10,9 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-File",
-                "${workspaceFolder}\\.vscode\\serve.ps1"
+                "${workspaceFolder}\\.vscode\\serve.ps1",
+                "-Port",
+                "8081"
             ],
             "isBackground": true,
             "problemMatcher": {
@@ -21,7 +23,7 @@
                 },
                 "background": {
                     "activeOnStart": true,
-                    "beginsPattern": "^Local server listening on http://localhost:8080/$",
+                    "beginsPattern": "^Local server listening on http://localhost:8081/$",
                     "endsPattern": "^Local server stopped\\.$"
                 }
             },

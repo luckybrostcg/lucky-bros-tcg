@@ -10,7 +10,7 @@
       {% assign caption = file.name | remove: file.extname | replace: "-", " " | replace: "_", " " | capitalize %}
       {% unless first_photo %},{% endunless %}
       {
-        "src": {{ file.path | relative_url | jsonify }},
+        "src": {{ "/carousel/" | append: file.name | relative_url | jsonify }},
         "alt": {{ caption | jsonify }},
         "caption": {{ caption | jsonify }}
       }
