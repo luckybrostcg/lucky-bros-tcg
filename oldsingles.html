@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Singles Inventory - Lucky Bros TCG</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="layout.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body class="bg-[#121212] text-[#F3F4F6] font-sans antialiased flex flex-col min-h-screen">
+
+  <div id="site-nav"></div>
+
+  <main class="py-16 md:py-24 flex-grow">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Editorial Header -->
+      <div class="text-center max-w-2xl mx-auto mb-14 pb-12 border-b border-[#10B981]/15">
+        <p class="text-[11px] uppercase tracking-[0.25em] text-[#9CA3AF] mb-3">
+          Live Inventory
+        </p>
+        <h1 class="font-serif text-4xl md:text-5xl text-[#10B981] font-normal tracking-wide mb-4">
+          Trading Card Singles Showcase
+        </h1>
+        <p class="text-[#9CA3AF] text-sm font-light leading-relaxed">
+          Browse our live inventory of raw cards and graded slabs. See something you like? Call us or visit the counter to hold it for pickup.
+        </p>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="bg-[#181818] p-6 md:p-8 border border-[#10B981]/20 mb-8 space-y-6">
+        <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+          <div class="relative w-full md:w-96">
+            <i class="fa-solid fa-search absolute left-4 top-3.5 text-[#9CA3AF] text-xs"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search card name, set, or number..."
+              class="w-full pl-11 pr-4 py-2.5 bg-[#121212] border border-[#10B981]/25 text-[#F3F4F6] focus:outline-none focus:border-[#10B981] text-sm"
+            >
+          </div>
+          <div class="w-full md:w-auto flex items-center gap-3 justify-end">
+            <label for="sortSelect" class="text-[10px] uppercase tracking-[0.22em] text-[#9CA3AF]">Sort:</label>
+            <select
+              id="sortSelect"
+              class="bg-[#121212] border border-[#10B981]/25 text-[#F3F4F6] py-2.5 px-4 text-xs uppercase tracking-[0.14em] focus:outline-none focus:border-[#10B981]"
+            >
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 pt-5 border-t border-[#10B981]/15">
+          <button
+            class="filter-btn active px-4 py-2 text-[11px] uppercase tracking-[0.2em] font-medium border border-[#10B981] bg-[#10B981] text-[#121212] transition-colors"
+            data-filter="all"
+          >
+            All Games
+          </button>
+          <button
+            class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] font-medium border border-[#10B981]/20 bg-[#121212] text-[#9CA3AF] hover:border-[#10B981]/60 hover:text-[#F3F4F6] transition-colors"
+            data-filter="Pokemon"
+          >
+            Pokémon
+          </button>
+          <button
+            class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] font-medium border border-[#10B981]/20 bg-[#121212] text-[#9CA3AF] hover:border-[#10B981]/60 hover:text-[#F3F4F6] transition-colors"
+            data-filter="Magic"
+          >
+            Magic
+          </button>
+          <button
+            class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] font-medium border border-[#10B981]/20 bg-[#121212] text-[#9CA3AF] hover:border-[#10B981]/60 hover:text-[#F3F4F6] transition-colors"
+            data-filter="Lorcana"
+          >
+            Lorcana
+          </button>
+          <button
+            class="filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] font-medium border border-[#10B981]/20 bg-[#121212] text-[#9CA3AF] hover:border-[#10B981]/60 hover:text-[#F3F4F6] transition-colors"
+            data-filter="Slab"
+          >
+            Graded Slabs
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Bar -->
+      <div class="flex justify-between items-center mb-6 px-1 text-[11px] uppercase tracking-[0.2em] text-[#9CA3AF]">
+        <span id="cardCount">Loading inventory...</span>
+        <span class="flex items-center gap-2 text-[#10B981]">
+          <span class="w-1.5 h-1.5 bg-[#10B981] animate-pulse"></span> Live Sync
+        </span>
+      </div>
+
+      <!-- Card Grid Container -->
+      <div id="cardGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div class="col-span-full text-center py-20 bg-[#181818] border border-[#10B981]/20 animate-pulse">
+          <i class="fa-solid fa-spinner fa-spin text-2xl text-[#10B981] mb-3"></i>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#9CA3AF]">Connecting to Google Sheet...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Hold Card Modal -->
+  <div id="claimModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 z-50">
+    <div class="bg-[#181818] border border-[#10B981]/40 max-w-md w-full p-8 text-center relative">
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-[#9CA3AF] hover:text-[#10B981] transition-colors" aria-label="Close modal">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div class="w-14 h-14 border border-[#10B981]/40 text-[#10B981] flex items-center justify-center text-xl mx-auto mb-5">
+        <i class="fa-solid fa-hand-holding-hand"></i>
+      </div>
+      <p class="text-[10px] uppercase tracking-[0.25em] text-[#9CA3AF] mb-1">Counter Reservation</p>
+      <h3 class="font-serif text-3xl text-[#10B981] mb-2">Hold this Card</h3>
+      <p id="modalCardName" class="text-xs uppercase tracking-[0.18em] font-medium text-[#F3F4F6] mb-4"></p>
+      <p class="text-xs font-light text-[#9CA3AF] leading-relaxed mb-7">
+        Singles are held behind the counter at Lucky Bros TCG. Call us or visit the shop with the card name to reserve it!
+      </p>
+      <div class="flex gap-3">
+        <a
+          href="tel:9189285223"
+          class="flex-1 border border-[#10B981] bg-[#10B981] text-[#121212] hover:bg-transparent hover:text-[#10B981] text-xs uppercase tracking-[0.2em] font-medium py-3 px-4 transition-colors"
+        >
+          <i class="fa-solid fa-phone mr-1.5"></i> Call Store
+        </a>
+        <button
+          onclick="closeModal()"
+          class="px-5 py-3 border border-[#10B981]/25 text-[#9CA3AF] hover:text-[#F3F4F6] hover:border-[#10B981] text-xs uppercase tracking-[0.2em] transition-colors"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script>
+    const SHEET_ID = '1TaI_8vdejMLxrms04f-fkJtdsHv-8N09qUtXHJxWYew';
+    let allCards = [];
+    let currentFilter = 'all';
+
+    async function fetchInventory() {
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json`;
+      try {
+        const response = await fetch(url);
+        const text = await response.text();
+        const jsonText = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+        const data = JSON.parse(jsonText);
+        const rows = data.table.rows;
+
+        allCards = rows.map(r => {
+          const c = r.c || [];
+          return {
+            name: c[0] ? String(c[0].v || '') : '',
+            game: c[1] ? String(c[1].v || '') : 'TCG',
+            set: c[2] ? String(c[2].v || '') : '',
+            cardNumber: c[3] ? String(c[3].v || '') : '',
+            condition: c[4] ? String(c[4].v || '') : 'Near Mint',
+            price: c[5] ? parseFloat(String(c[5].v).replace(/[^0-9.]/g, '')) || 0 : 0,
+            imageUrl: c[8] ? String(c[8].v || '') : '',
+            status: c[9] ? String(c[9].v || 'In Stock') : 'In Stock'
+          };
+        }).filter(item => item.name.trim() !== '');
+
+        renderCards();
+      } catch (err) {
+        console.error('Error fetching inventory:', err);
+        document.getElementById('cardGrid').innerHTML = `
+          <div class="col-span-full text-center py-14 bg-[#181818] border border-red-400/40 p-6">
+            <i class="fa-solid fa-triangle-exclamation text-2xl text-[#10B981] mb-3"></i>
+            <h4 class="font-serif text-2xl text-[#F3F4F6]">Unable to load inventory</h4>
+            <p class="text-xs font-light text-[#9CA3AF] mt-2">Please ensure your Google Sheet is set to "Anyone with the link can view".</p>
+          </div>
+        `;
+        document.getElementById('cardCount').textContent = '0 cards available';
+      }
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardGrid');
+      const searchVal = document.getElementById('searchInput').value.toLowerCase();
+      const sortVal = document.getElementById('sortSelect').value;
+
+      let filtered = allCards.filter(card => {
+        const matchesSearch =
+          card.name.toLowerCase().includes(searchVal) ||
+          card.set.toLowerCase().includes(searchVal) ||
+          card.game.toLowerCase().includes(searchVal) ||
+          card.cardNumber.toLowerCase().includes(searchVal);
+
+        if (!matchesSearch) return false;
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'Slab') return card.condition.toLowerCase().includes('slab');
+        return card.game.toLowerCase().includes(currentFilter.toLowerCase());
+      });
+
+      if (sortVal === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+      if (sortVal === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+      if (sortVal === 'name-asc') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+      document.getElementById('cardCount').textContent = `Showing ${filtered.length} card${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-20 bg-[#181818] border border-[#10B981]/20">
+            <i class="fa-solid fa-box-open text-3xl text-[#9CA3AF]/50 mb-3"></i>
+            <h4 class="font-serif text-2xl text-[#10B981]">No cards matched your filter</h4>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(card => {
+        const isSlab = card.condition.toLowerCase().includes('slab');
+        const cardNumberDisplay = card.cardNumber ? ` &bull; #${card.cardNumber}` : '';
+        const safeName = card.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+
+        return `
+          <div class="bg-[#181818] border border-[#10B981]/20 hover:border-[#10B981]/60 transition-all duration-300 flex flex-col overflow-hidden group">
+            <div class="relative bg-[#0E0E0E] h-56 flex items-center justify-center p-4 border-b border-[#10B981]/15">
+              ${card.imageUrl
+                ? `<img src="${card.imageUrl}" alt="${card.name}" class="h-full object-contain drop-shadow-lg transition-transform duration-500 group-hover:scale-105" />`
+                : `<div class="w-24 h-36 border border-dashed border-[#10B981]/30 flex flex-col items-center justify-center text-[#9CA3AF]">
+                     <i class="fa-solid fa-layer-group text-xl mb-1.5 text-[#10B981]/60"></i>
+                     <span class="text-[9px] uppercase tracking-[0.2em]">${card.game}</span>
+                   </div>`
+              }
+              <span class="absolute top-3 left-3 text-[9px] font-medium px-2.5 py-1 uppercase tracking-[0.18em] ${isSlab ? 'bg-[#10B981]/15 text-[#10B981] border border-[#10B981]/50' : 'bg-[#121212]/90 text-[#F3F4F6] border border-[#10B981]/20'}">
+                ${card.condition}
+              </span>
+            </div>
+
+            <div class="p-5 flex flex-col flex-grow justify-between">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-[#9CA3AF] block">
+                  ${card.game} &bull; ${card.set || 'Core'}${cardNumberDisplay}
+                </span>
+                <h4 class="font-serif text-lg text-[#F3F4F6] leading-snug line-clamp-2 mt-1 group-hover:text-[#10B981] transition-colors">
+                  ${card.name}
+                </h4>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-[#10B981]/15 flex items-center justify-between">
+                <div>
+                  <span class="text-[9px] uppercase tracking-[0.2em] text-[#9CA3AF] block">Store Price</span>
+                  <span class="font-serif text-xl text-[#10B981]">$${card.price.toFixed(2)}</span>
+                </div>
+                <button
+                  onclick="openModal('${safeName}')"
+                  class="text-[10px] uppercase tracking-[0.22em] font-medium px-4 py-2 border border-[#10B981] text-[#10B981] hover:bg-[#10B981] hover:text-[#121212] transition-colors"
+                >
+                  Hold
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openModal(cardName) {
+      document.getElementById('modalCardName').textContent = cardName;
+      document.getElementById('claimModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('claimModal').classList.add('hidden');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderCards);
+    document.getElementById('sortSelect').addEventListener('change', renderCards);
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = 'filter-btn px-4 py-2 text-[11px] uppercase tracking-[0.2em] font-medium border border-[#10B981]/20 bg-[#121212] text-[#9CA3AF] hover:border-[#10B981]/60 hover:text-[#F3F4F6] transition-colors';
+        });
+        e.currentTarget.className = 'filter-btn active px-4 py-2 text-[11px] uppercase tracking-[0.2em] font-medium border border-[#10B981] bg-[#10B981] text-[#121212] transition-colors';
+        currentFilter = e.currentTarget.dataset.filter;
+        renderCards();
+      });
+    });
+
+    fetchInventory();
+  </script>
+</body>
+</html>
